@@ -1,0 +1,46 @@
+# Render Blueprint — one-click deploy of the booking line (KwickPhone + Stripe webhooks + dashboard).
+# https://render.com/docs/blueprint-spec
+# APP_URL auto-resolves from Render's RENDER_EXTERNAL_URL (see server.js).
+services:
+  - type: web
+    name: ai-booking-line
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # Defaults — safe to keep:
+      - key: KP_BASE_URL
+        value: https://kwickphone.com/v1
+      - key: BUSINESS_NAME
+        value: Maple Street Studio
+      - key: DEPOSIT_CENTS
+        value: "2000"
+      - key: CURRENCY
+        value: usd
+      - key: CLAUDE_MODEL
+        value: claude-opus-4-8
+      - key: SMTP_PORT
+        value: "587"
+      # Secrets — Render prompts at deploy time:
+      - key: KP_API_KEY
+        sync: false
+      - key: KP_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: ANTHROPIC_API_KEY        # optional — blank = keyword heuristic
+        sync: false
+      - key: SMTP_HOST                # optional — email the pay-link
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false

@@ -1,0 +1,16 @@
+{
+  "type": "call.completed",
+  "number_id": "num_31",
+  "occurred_at": "2026-06-20T20:14:03+00:00",
+  "call": {
+    "call_sid": "CA_booking_001",
+    "caller": "+12145551212",
+    "direction": "inbound",
+    "status": "completed",
+    "outcome": "booking",
+    "duration_sec": 71,
+    "started_at": "2026-06-20T20:12:52Z",
+    "has_recording": true,
+    "has_transcript": true
+  }
+}
